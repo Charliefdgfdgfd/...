@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Oculus Go VR Hub</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://aframe.io/releases/1.2.0/aframe.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/aframe-extras@6.1.1/dist/aframe-extras.controls.min.js"></script>
+  </head>
+  <body>
+    <a-scene vr-mode-ui="enabled: true" embedded>
+
+      <!-- Environment -->
+      <a-sky color="#0d0d1a"></a-sky>
+      <a-plane rotation="-90 0 0" width="100" height="100" color="#222"></a-plane>
+
+      <!-- Lighting -->
+      <a-light type="ambient" color="#666"></a-light>
+      <a-light type="directional" position="2 4 -4" intensity="1.2"></a-light>
+
+      <!-- Player rig -->
+      <a-entity id="player" position="0 1.6 0" movement-controls="fly: false">
+        <a-camera></a-camera>
+        <a-entity laser-controls="hand: right" raycaster="objects: .clickable" line="color: #0ff"></a-entity>
+        <a-cylinder position="0 -1.25 0" radius="0.3" height="0.5" color="#0ff"></a-cylinder>
+      </a-entity>
+
+      <!-- Moon Rider Portal -->
+      <a-box 
+        class="clickable"
+        position="0 1 -4"
+        width="2" height="1.5" depth="0.5"
+        color="#f90"
+        event-set__enter="_event: mouseenter; color: #fc0"
+        event-set__leave="_event: mouseleave; color: #f90"
+        onclick="window.location.href='https://moonrider.xyz/'"
+      ></a-box>
+
+      <a-text
+        value="▶ Moon Rider\nClick to launch"
+        position="0 2.7 -4"
+        align="center"
+        color="#fff"
+        width="6"
+      ></a-text>
+
+    </a-scene>
+  </body>
+</html>
